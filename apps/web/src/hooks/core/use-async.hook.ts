@@ -3,7 +3,13 @@
  * Implementa padrão loading/error/data com retry e reset.
  */
 
-import { useState, useCallback, useEffect, DependencyList } from "react";
+import {
+  useState,
+  useCallback,
+  useEffect,
+  useRef,
+  DependencyList,
+} from "react";
 import { AsyncState, AsyncOptions } from "./types";
 
 const DEFAULT_OPTIONS: Required<AsyncOptions> = {
@@ -37,7 +43,12 @@ export const useAsync = <T>(
   const [loading, setLoading] = useState<boolean>(opts.immediate);
   const [error, setError] = useState<Error | null>(null);
 
+  // Contador de execuções: só a execução mais recente pode mexer no estado.
+  const runRef = useRef(0);
+
   const execute = useCallback(async () => {
+    const id = ++runRef.current;
+
     setLoading(true);
     setError(null);
 
@@ -46,16 +57,20 @@ export const useAsync = <T>(
     for (let attempt = 0; attempt <= opts.retryCount; attempt++) {
       try {
         const result = await asyncFn();
+        if (id !== runRef.current) return;
         setData(result);
         setError(null);
+        setLoading(false);
         return;
       } catch (err) {
+        if (id !== runRef.current) return;
         lastError = err instanceof Error ? err : new Error(String(err));
         console.error(`[useAsync] Tentativa ${attempt + 1} falhou:`, lastError);
 
         // Se não for a última tentativa, aguarda e tenta novamente
         if (attempt < opts.retryCount) {
           await sleep(opts.retryDelay);
+          if (id !== runRef.current) return;
           continue;
         }
       }
@@ -66,9 +81,11 @@ export const useAsync = <T>(
       setError(lastError);
       setData(null);
     }
+    setLoading(false);
   }, [asyncFn, opts.retryCount, opts.retryDelay]);
 
   const reset = useCallback(() => {
+    runRef.current++;
     setData(null);
     setLoading(false);
     setError(null);
@@ -79,28 +96,18 @@ export const useAsync = <T>(
   }, [execute]);
 
   useEffect(() => {
+    const run = runRef;
+
     if (opts.immediate) {
       execute();
     }
+
+    // Invalida a execução em voo (desmontagem, troca de deps, StrictMode).
+    return () => {
+      run.current++;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
-
-  useEffect(() => {
-    // Cleanup para evitar setState em componente desmontado
-    let isMounted = true;
-
-    if (!isMounted) {
-      setLoading(false);
-    }
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
-
-  useEffect(() => {
-    setLoading(false);
-  }, [data, error]);
 
   return {
     data,
