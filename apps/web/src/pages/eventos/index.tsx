@@ -8,19 +8,24 @@ import { EventsPageError } from "./components/events-page-error.tsx";
 import { useEvents } from "@/hooks/data/use-events.hook";
 
 export const EventsPage = () => {
-  const { years, groupedEvents, visibleCounts, loading, error, handleSeeMore } =
-    useEvents();
-
-  if (loading) {
-    return <EventsPageLoading />;
-  }
+  const {
+    years,
+    groupedEvents,
+    visibleCounts,
+    loading,
+    error,
+    retry,
+    handleSeeMore,
+  } = useEvents();
 
   return (
     <div className="container py-12">
       <EventsPageTitle />
 
-      {error ? (
-        <EventsPageError error={error} />
+      {loading ? (
+        <EventsPageLoading />
+      ) : error ? (
+        <EventsPageError onRetry={retry} />
       ) : years.length === 0 ? (
         <EventsPageNone />
       ) : (

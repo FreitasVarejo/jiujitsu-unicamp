@@ -3,14 +3,18 @@ import { ErrorState } from "@/components/states";
 import { Users } from "lucide-react";
 
 type TeamErrorProps = {
-  error: Error;
+  onRetry: () => void;
 };
 
-export const TeamError = ({ error }: TeamErrorProps) => {
+export const TeamError = ({ onRetry }: TeamErrorProps) => {
   return (
     <section className="container">
       <SectionHeader title="Nossa Equipe" icon={Users} />
-      <ErrorState title="Ops! Algo deu errado" description={error.message} />
+      <ErrorState
+        title="Não foi possível carregar a equipe"
+        description="Verifique sua conexão e tente de novo em instantes."
+        onRetry={onRetry}
+      />
     </section>
   );
 };

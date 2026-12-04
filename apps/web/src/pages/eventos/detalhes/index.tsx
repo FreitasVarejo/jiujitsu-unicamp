@@ -7,20 +7,25 @@ import {
   LoadingGallery,
   EventDetailsHeader,
   ReturnToEventPageLink,
-  ErrorEventNotFound,
+  ErrorEventLoad,
+  EventNotFound,
 } from "./components";
 
 export const EventDetailsPage = () => {
   const { id } = useParams<{ id: string }>();
-  const { details, loading, error, images } = useEventDetails(id);
+  const { details, loading, error, retry, images } = useEventDetails(id);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   if (loading) {
     return <LoadingGallery />;
   }
 
-  if (error || !details) {
-    return <ErrorEventNotFound error={error} />;
+  if (error) {
+    return <ErrorEventLoad onRetry={retry} />;
+  }
+
+  if (!details) {
+    return <EventNotFound />;
   }
 
   return (

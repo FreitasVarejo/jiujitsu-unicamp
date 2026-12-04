@@ -2,7 +2,7 @@
  * Hooks para gerenciar produtos.
  */
 
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
 import { useFetch } from "@/hooks/core";
 import { productsService } from "@/services/strapi/products.service";
 import { productAdapter } from "@/adapters/strapi/product.adapter";
@@ -18,6 +18,7 @@ interface UseProductsReturn {
   categories: ProductCategory[];
   loading: boolean;
   error: Error | null;
+  retry: () => void;
 }
 
 /**
@@ -28,6 +29,7 @@ export const useProducts = (): UseProductsReturn => {
     data: rawProducts,
     loading: loadingProducts,
     error: errorProducts,
+    retry: retryProducts,
   } = useFetch(() => productsService.getAll(), [], {
     cache: true,
     cacheKey: "products-list",
@@ -37,6 +39,7 @@ export const useProducts = (): UseProductsReturn => {
     data: rawCategories,
     loading: loadingCategories,
     error: errorCategories,
+    retry: retryCategories,
   } = useFetch(() => productsService.getCategories(), [], {
     cache: true,
     cacheKey: "products-categories",
@@ -59,10 +62,16 @@ export const useProducts = (): UseProductsReturn => {
   const loading = loadingProducts || loadingCategories;
   const error = errorProducts || errorCategories;
 
+  const retry = useCallback(() => {
+    retryProducts();
+    retryCategories();
+  }, [retryProducts, retryCategories]);
+
   return {
     products,
     categories,
     loading,
     error,
+    retry,
   };
 };

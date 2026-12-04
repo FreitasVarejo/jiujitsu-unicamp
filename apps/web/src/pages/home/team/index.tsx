@@ -3,11 +3,12 @@ import { useInstructors } from "@/hooks/data/use-instructors.hook";
 import { useIsDesktop } from "@/hooks/ui";
 import { Users } from "lucide-react";
 import { InstructorCard } from "./InstructorCard.tsx";
+import { TeamEmpty } from "./TeamEmpty.tsx";
 import { TeamError } from "./TeamError.tsx";
 import { TeamSkeleton } from "./TeamSkeleton.tsx";
 
 export const Team = () => {
-  const { instructors, loading, error } = useInstructors();
+  const { instructors, loading, error, retry } = useInstructors();
   const isDesktop = useIsDesktop();
 
   if (loading) {
@@ -15,7 +16,11 @@ export const Team = () => {
   }
 
   if (error) {
-    return <TeamError error={error} />;
+    return <TeamError onRetry={retry} />;
+  }
+
+  if (instructors.length === 0) {
+    return <TeamEmpty />;
   }
 
   return (

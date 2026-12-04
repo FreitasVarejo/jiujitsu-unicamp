@@ -2,15 +2,19 @@ import { ErrorState } from "@/components/states";
 import { StoreHeader } from "./StoreHeader";
 
 type StoreErrorProps = {
-  error: Error;
+  onRetry: () => void;
 };
 
-export const StoreError = ({ error }: StoreErrorProps) => {
+export const StoreError = ({ onRetry }: StoreErrorProps) => {
   return (
     <div className="container py-12">
       <StoreHeader />
 
-      <ErrorState title="Ops! Algo deu errado" description={error.message} />
+      <ErrorState
+        title="Não foi possível carregar a loja"
+        description="Verifique sua conexão e tente de novo em instantes."
+        onRetry={onRetry}
+      />
     </div>
   );
 };

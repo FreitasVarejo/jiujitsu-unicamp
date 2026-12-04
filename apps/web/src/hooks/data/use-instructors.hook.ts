@@ -13,6 +13,7 @@ interface UseInstructorsReturn {
   instructors: Instructor[];
   loading: boolean;
   error: Error | null;
+  retry: () => void;
 }
 
 /**
@@ -23,6 +24,7 @@ export const useInstructors = (): UseInstructorsReturn => {
     data: rawInstructors,
     loading,
     error,
+    retry,
   } = useFetch(() => instructorsService.getAll(), [], {
     cache: true,
     cacheKey: "instructors-list",
@@ -43,5 +45,6 @@ export const useInstructors = (): UseInstructorsReturn => {
     instructors,
     loading,
     error,
+    retry,
   };
 };

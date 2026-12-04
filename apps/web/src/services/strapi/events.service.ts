@@ -25,14 +25,16 @@ export const eventsService = {
 
   /**
    * Busca um evento específico por slug (com galeria completa).
+   * Devolve `null` quando o slug não existe, para o 404 não virar erro.
    */
-  getBySlug: async (slug: string): Promise<StrapiEvent> => {
-    return StrapiClient.getOne<StrapiEvent>("/api/eventos", {
+  getBySlug: async (slug: string): Promise<StrapiEvent | null> => {
+    const events = await StrapiClient.getList<StrapiEvent>("/api/eventos", {
       params: {
         "filters[slug][$eq]": slug,
         "populate[cover]": "true",
         "populate[gallery]": "true",
       },
     });
+    return events[0] ?? null;
   },
 };

@@ -1,11 +1,15 @@
 import { ErrorState } from "@/components/states";
 
 interface EventsPageErrorProps {
-  error: Error | string;
+  onRetry: () => void;
 }
 
-export const EventsPageError = ({ error }: EventsPageErrorProps) => {
-  const errorMessage = error instanceof Error ? error.message : error;
-
-  return <ErrorState title="Ops! Algo deu errado" description={errorMessage} />;
+export const EventsPageError = ({ onRetry }: EventsPageErrorProps) => {
+  return (
+    <ErrorState
+      title="Não foi possível carregar os eventos"
+      description="Verifique sua conexão e tente de novo em instantes."
+      onRetry={onRetry}
+    />
+  );
 };

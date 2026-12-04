@@ -2,22 +2,17 @@ import { Link } from "react-router-dom";
 import { ErrorState } from "@/components/states";
 import { Button } from "@/components/ui/button";
 
-type ErrorEventNotFoundProp = {
-  error: Error | null;
+type ErrorEventLoadProps = {
+  onRetry: () => void;
 };
 
-export const ErrorEventNotFound = ({ error }: ErrorEventNotFoundProp) => {
-  const errorMessage = error
-    ? error instanceof Error
-      ? error.message
-      : String(error)
-    : "Evento não encontrado.";
-
+export const ErrorEventLoad = ({ onRetry }: ErrorEventLoadProps) => {
   return (
     <div className="container py-24">
       <ErrorState
-        title={errorMessage}
-        description=""
+        title="Não foi possível carregar o evento"
+        description="Verifique sua conexão e tente de novo em instantes."
+        onRetry={onRetry}
         action={
           <Button
             variant="link"
