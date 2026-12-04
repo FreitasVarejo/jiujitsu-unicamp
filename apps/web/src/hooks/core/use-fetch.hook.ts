@@ -51,7 +51,9 @@ export const useFetch = <T>(
     return data;
   };
 
-  return useAsync(fetcherWithCache, deps, asyncOptions);
+  // O HttpClient já tenta 3 vezes; o retry do useAsync por cima multiplicava
+  // para 9 tentativas e ~9 s de carregando antes de o erro aparecer.
+  return useAsync(fetcherWithCache, deps, { retryCount: 0, ...asyncOptions });
 };
 
 /**
