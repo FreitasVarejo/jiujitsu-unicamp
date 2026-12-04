@@ -1,5 +1,5 @@
-import { useCallback, useRef, useState } from "react"
-import type { ReactNode } from "react"
+import { useCallback, useRef, useState } from "react";
+import type { ReactNode } from "react";
 
 import {
   AlertDialog,
@@ -11,28 +11,28 @@ import {
   AlertDialogHeader,
   AlertDialogMedia,
   AlertDialogTitle,
-} from "@/components/ui/alert-dialog"
-import { Icons } from "@/lib/icons"
+} from "@/components/ui/alert-dialog";
+import { Icons } from "@/lib/icons";
 
 export interface ConfirmTexts {
-  title?: ReactNode
-  description?: ReactNode
-  confirmLabel?: ReactNode
-  cancelLabel?: ReactNode
+  title?: ReactNode;
+  description?: ReactNode;
+  confirmLabel?: ReactNode;
+  cancelLabel?: ReactNode;
   /** ícone do diálogo, acima do título */
-  icon?: ReactNode
+  icon?: ReactNode;
   /**
    * ícone do verbo, à esquerda do rótulo do botão que confirma; leve
    * `data-icon="inline-start"` no elemento para o botão ajustar o espaço
    */
-  confirmIcon?: ReactNode
+  confirmIcon?: ReactNode;
 }
 
 export interface ConfirmDestructiveProps extends ConfirmTexts {
-  open: boolean
-  onOpenChange: (open: boolean) => void
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
   /** Chamado ao confirmar. O diálogo fecha quando a promessa resolve. */
-  onConfirm: () => void | Promise<void>
+  onConfirm: () => void | Promise<void>;
 }
 
 /**
@@ -51,16 +51,16 @@ export function ConfirmDestructive({
   icon = <Icons.trash />,
   confirmIcon = <Icons.trash data-icon="inline-start" />,
 }: ConfirmDestructiveProps) {
-  const cancelRef = useRef<HTMLButtonElement>(null)
-  const [pending, setPending] = useState(false)
+  const cancelRef = useRef<HTMLButtonElement>(null);
+  const [pending, setPending] = useState(false);
 
   async function confirm() {
-    setPending(true)
+    setPending(true);
     try {
-      await onConfirm()
-      onOpenChange(false)
+      await onConfirm();
+      onOpenChange(false);
     } finally {
-      setPending(false)
+      setPending(false);
     }
   }
 
@@ -90,7 +90,7 @@ export function ConfirmDestructive({
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
-  )
+  );
 }
 
 /**
@@ -99,35 +99,35 @@ export function ConfirmDestructive({
  * Resolve `false` se a pessoa cancelar, fechar ou apertar Esc.
  */
 export function useConfirmDestructive() {
-  const [texts, setTexts] = useState<ConfirmTexts>({})
-  const [open, setOpen] = useState(false)
-  const resolver = useRef<((confirmed: boolean) => void) | null>(null)
+  const [texts, setTexts] = useState<ConfirmTexts>({});
+  const [open, setOpen] = useState(false);
+  const resolver = useRef<((confirmed: boolean) => void) | null>(null);
 
   const settle = useCallback((confirmed: boolean) => {
-    resolver.current?.(confirmed)
-    resolver.current = null
-    setOpen(false)
-  }, [])
+    resolver.current?.(confirmed);
+    resolver.current = null;
+    setOpen(false);
+  }, []);
 
   const confirm = useCallback((next: ConfirmTexts = {}) => {
-    resolver.current?.(false)
-    setTexts(next)
-    setOpen(true)
+    resolver.current?.(false);
+    setTexts(next);
+    setOpen(true);
     return new Promise<boolean>((resolve) => {
-      resolver.current = resolve
-    })
-  }, [])
+      resolver.current = resolve;
+    });
+  }, []);
 
   const dialog = (
     <ConfirmDestructive
       {...texts}
       open={open}
       onOpenChange={(next) => {
-        if (!next) settle(false)
+        if (!next) settle(false);
       }}
       onConfirm={() => settle(true)}
     />
-  )
+  );
 
-  return { confirm, dialog }
+  return { confirm, dialog };
 }

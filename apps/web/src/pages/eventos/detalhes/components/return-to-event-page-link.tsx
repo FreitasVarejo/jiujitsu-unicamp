@@ -11,7 +11,7 @@ export const ReturnToEventPageLink = () => {
         size={20}
         className="transition-transform group-hover:-translate-x-1"
       />
-      <span className="font-display text-sm uppercase tracking-widest">
+      <span className="font-display text-sm tracking-widest uppercase">
         Voltar para Eventos
       </span>
     </Link>

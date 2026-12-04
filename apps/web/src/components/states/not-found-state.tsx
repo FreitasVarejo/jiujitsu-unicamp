@@ -1,8 +1,8 @@
-import { StatePanel } from "./state-panel"
-import type { StatePanelProps } from "./state-panel"
-import { Icons } from "@/lib/icons"
+import { StatePanel } from "./state-panel";
+import type { StatePanelProps } from "./state-panel";
+import { Icons } from "@/lib/icons";
 
-export type NotFoundStateProps = Partial<StatePanelProps>
+export type NotFoundStateProps = Partial<StatePanelProps>;
 
 /** Página ou registro inexistente (404). */
 export function NotFoundState({
@@ -22,5 +22,5 @@ export function NotFoundState({
       headingLevel={headingLevel}
       {...props}
     />
-  )
+  );
 }

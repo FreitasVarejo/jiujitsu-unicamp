@@ -21,7 +21,7 @@ export const EventDetailsInfoCard = ({
             {details.location}
           </span>
         </div>
-        <h1 className="mb-6 font-display text-4xl uppercase tracking-tight text-white md:text-5xl">
+        <h1 className="mb-6 font-display text-4xl tracking-tight text-white uppercase md:text-5xl">
           {details.title}
         </h1>
         <p className="max-w-3xl text-lg leading-relaxed text-gray-400">

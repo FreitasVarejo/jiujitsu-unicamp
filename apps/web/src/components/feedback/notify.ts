@@ -1,18 +1,18 @@
-import { toast } from "sonner"
-import type { ExternalToast } from "sonner"
+import { toast } from "sonner";
+import type { ExternalToast } from "sonner";
 
-type Message = Parameters<typeof toast>[0]
+type Message = Parameters<typeof toast>[0];
 
 export interface UndoOptions extends Omit<ExternalToast, "action"> {
   /** Chamado se a pessoa clicar em desfazer. */
-  onUndo: () => void
-  undoLabel?: string
+  onUndo: () => void;
+  undoLabel?: string;
 }
 
 export interface PromiseMessages<T> {
-  loading?: string
-  success?: string | ((value: T) => string)
-  error?: string | ((reason: unknown) => string)
+  loading?: string;
+  success?: string | ((value: T) => string);
+  error?: string | ((reason: unknown) => string);
 }
 
 /**
@@ -49,4 +49,4 @@ export const notify = {
     }),
 
   dismiss: (id?: string | number) => toast.dismiss(id),
-}
+};

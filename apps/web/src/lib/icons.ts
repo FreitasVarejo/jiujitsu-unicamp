@@ -38,7 +38,7 @@ import {
   Square as SquareIcon,
   Copy as CopyIcon,
   Terminal as TerminalIcon,
-} from "lucide-react"
+} from "lucide-react";
 
 export const Icons = {
   search: SearchIcon,
@@ -80,6 +80,6 @@ export const Icons = {
   stop: SquareIcon,
   copy: CopyIcon,
   terminal: TerminalIcon,
-} as const
+} as const;
 
-export type IconName = keyof typeof Icons
+export type IconName = keyof typeof Icons;

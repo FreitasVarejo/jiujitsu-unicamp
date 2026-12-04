@@ -56,7 +56,7 @@ const createTelemetryService = (): ITelemetryService => ({
     if (isDev) {
       console.log(...LOG_STYLES.pageview, { route });
     }
-    faro.api.pushEvent('pageview', { route });
+    faro.api.pushEvent("pageview", { route });
   },
 
   trackEvent(eventName: string, payload?: Record<string, unknown>): void {
@@ -75,7 +75,7 @@ const createTelemetryService = (): ITelemetryService => ({
       console.log(...LOG_STYLES.api, label, metric);
     }
     faro.api.pushMeasurement({
-      type: 'http_request',
+      type: "http_request",
       values: { latency_ms: metric.latencyMs, http_status: metric.httpStatus },
       context: { url: metric.url },
     });

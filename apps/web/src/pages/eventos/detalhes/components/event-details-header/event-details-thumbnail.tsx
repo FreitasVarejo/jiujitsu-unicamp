@@ -39,7 +39,7 @@ export const EventDetailsThumbnail = ({
         </div>
       )}
       <div className="absolute inset-0 bg-black/20 transition-colors duration-300 group-hover:bg-transparent"></div>
-      <div className="absolute bottom-4 right-4 rounded-full bg-black/60 px-3 py-1.5 text-[10px] uppercase tracking-widest text-white opacity-0 backdrop-blur-md transition-opacity group-hover:opacity-100">
+      <div className="absolute right-4 bottom-4 rounded-full bg-black/60 px-3 py-1.5 text-[10px] tracking-widest text-white uppercase opacity-0 backdrop-blur-md transition-opacity group-hover:opacity-100">
         Ver em destaque
       </div>
     </div>

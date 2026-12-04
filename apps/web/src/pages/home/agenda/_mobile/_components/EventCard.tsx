@@ -82,7 +82,7 @@ export const EventCard = ({ event }: EventCardProps) => {
         </div>
       </div>
       <span
-        className="shrink-0 whitespace-nowrap text-sm font-medium"
+        className="shrink-0 text-sm font-medium whitespace-nowrap"
         style={{
           color: colors.onContainer,
           textDecoration: event.cancelled ? "line-through" : "none",

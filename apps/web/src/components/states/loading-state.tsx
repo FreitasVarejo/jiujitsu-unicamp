@@ -1,17 +1,17 @@
-import type { ReactNode } from "react"
+import type { ReactNode } from "react";
 
-import { Skeleton } from "@/components/ui/skeleton"
-import { cn } from "@/lib/utils"
+import { Skeleton } from "@/components/ui/skeleton";
+import { cn } from "@/lib/utils";
 
-export type LoadingVariant = "list" | "table" | "cards" | "detail"
+export type LoadingVariant = "list" | "table" | "cards" | "detail";
 
 export interface LoadingStateProps {
-  variant?: LoadingVariant
+  variant?: LoadingVariant;
   /** Texto anunciado a leitores de tela enquanto carrega. */
-  label?: ReactNode
+  label?: ReactNode;
   /** Quantidade de linhas (list, table) ou cartões (cards). */
-  count?: number
-  className?: string
+  count?: number;
+  className?: string;
 }
 
 const DEFAULT_COUNT: Record<LoadingVariant, number> = {
@@ -19,9 +19,9 @@ const DEFAULT_COUNT: Record<LoadingVariant, number> = {
   table: 6,
   cards: 6,
   detail: 1,
-}
+};
 
-const bone = "motion-reduce:animate-none"
+const bone = "motion-reduce:animate-none";
 
 function ListSkeleton({ count }: { count: number }) {
   return (
@@ -36,11 +36,11 @@ function ListSkeleton({ count }: { count: number }) {
         </li>
       ))}
     </ul>
-  )
+  );
 }
 
 function TableSkeleton({ count }: { count: number }) {
-  const columns = "grid grid-cols-[2fr_1fr_1fr_1fr] gap-4"
+  const columns = "grid grid-cols-[2fr_1fr_1fr_1fr] gap-4";
   return (
     <div className="flex flex-col gap-3">
       <div className={cn(columns, "border-b pb-3")}>
@@ -57,7 +57,7 @@ function TableSkeleton({ count }: { count: number }) {
         </div>
       ))}
     </div>
-  )
+  );
 }
 
 function CardsSkeleton({ count }: { count: number }) {
@@ -75,7 +75,7 @@ function CardsSkeleton({ count }: { count: number }) {
         </div>
       ))}
     </div>
-  )
+  );
 }
 
 function DetailSkeleton() {
@@ -98,7 +98,7 @@ function DetailSkeleton() {
         ))}
       </div>
     </div>
-  )
+  );
 }
 
 /**
@@ -127,5 +127,5 @@ export function LoadingState({
         {variant === "detail" ? <DetailSkeleton /> : null}
       </div>
     </div>
-  )
+  );
 }

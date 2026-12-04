@@ -1,8 +1,8 @@
-import { StatePanel } from "./state-panel"
-import type { StatePanelProps } from "./state-panel"
-import { Icons } from "@/lib/icons"
+import { StatePanel } from "./state-panel";
+import type { StatePanelProps } from "./state-panel";
+import { Icons } from "@/lib/icons";
 
-export type EmptyStateProps = Partial<StatePanelProps>
+export type EmptyStateProps = Partial<StatePanelProps>;
 
 /** Lista ou busca sem resultado. Todo texto é sobrescrevível por prop. */
 export function EmptyState({
@@ -18,5 +18,5 @@ export function EmptyState({
       description={description}
       {...props}
     />
-  )
+  );
 }

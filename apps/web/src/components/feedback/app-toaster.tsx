@@ -1,20 +1,20 @@
-import { useSyncExternalStore } from "react"
+import { useSyncExternalStore } from "react";
 
-import { Toaster } from "@/components/ui/sonner"
-import { Icons } from "@/lib/icons"
+import { Toaster } from "@/components/ui/sonner";
+import { Icons } from "@/lib/icons";
 
-type ToasterProps = React.ComponentProps<typeof Toaster>
+type ToasterProps = React.ComponentProps<typeof Toaster>;
 
 function subscribe(onChange: () => void) {
-  const observer = new MutationObserver(onChange)
+  const observer = new MutationObserver(onChange);
   observer.observe(document.documentElement, {
     attributes: true,
     attributeFilter: ["class"],
-  })
-  return () => observer.disconnect()
+  });
+  return () => observer.disconnect();
 }
 
-const isDark = () => document.documentElement.classList.contains("dark")
+const isDark = () => document.documentElement.classList.contains("dark");
 
 /** Segue a classe `dark` do <html>, que é o que o shadcn usa para o tema. */
 function useColorScheme(): "light" | "dark" {
@@ -22,7 +22,7 @@ function useColorScheme(): "light" | "dark" {
     subscribe,
     () => (isDark() ? "dark" : "light"),
     () => "light"
-  )
+  );
 }
 
 // O sonner traz fonte e sombra próprias: `fontFamily` e `shadow-lg!` as trocam
@@ -34,14 +34,14 @@ const toasterStyle = {
   "--normal-text": "var(--popover-foreground)",
   "--normal-border": "var(--border)",
   "--border-radius": "var(--radius)",
-} as React.CSSProperties
+} as React.CSSProperties;
 
 /**
  * Toaster do shadcn (sonner) com o claro/escuro do <html> e os ícones do tema
  * (`@/lib/icons`). Monte uma vez, perto da raiz.
  */
 export function AppToaster(props: ToasterProps) {
-  const theme = useColorScheme()
+  const theme = useColorScheme();
   return (
     <Toaster
       theme={theme}
@@ -57,5 +57,5 @@ export function AppToaster(props: ToasterProps) {
       }}
       {...props}
     />
-  )
+  );
 }

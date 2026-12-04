@@ -24,14 +24,14 @@ export const EventCardInfo = ({ event }: EventCardInfoProps) => {
             </span>
           )}
         </div>
-        <h3 className="font-display text-2xl uppercase tracking-tight text-white drop-shadow-xs md:text-3xl">
+        <h3 className="font-display text-2xl tracking-tight text-white uppercase drop-shadow-xs md:text-3xl">
           {event.title}
         </h3>
       </div>
 
       {isDesktop && (
         <div className="flex items-center gap-2 text-white/90 transition-colors group-hover:text-primary-text">
-          <span className="font-display text-sm font-medium uppercase tracking-widest">
+          <span className="font-display text-sm font-medium tracking-widest uppercase">
             Ver Fotos
           </span>
           <ChevronRight size={20} />

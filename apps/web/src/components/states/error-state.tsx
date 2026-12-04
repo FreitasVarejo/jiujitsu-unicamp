@@ -1,20 +1,20 @@
-import type { ReactNode } from "react"
+import type { ReactNode } from "react";
 
-import { StatePanel } from "./state-panel"
-import type { StatePanelProps } from "./state-panel"
-import { Button } from "@/components/ui/button"
-import { Icons } from "@/lib/icons"
+import { StatePanel } from "./state-panel";
+import type { StatePanelProps } from "./state-panel";
+import { Button } from "@/components/ui/button";
+import { Icons } from "@/lib/icons";
 
 export interface ErrorStateProps extends Partial<
   Omit<StatePanelProps, "action">
 > {
   /** Detalhe técnico (mensagem do erro), mostrado em fonte mono. */
-  detail?: ReactNode
+  detail?: ReactNode;
   /** Quando existe, mostra o botão de tentar de novo. */
-  onRetry?: () => void
-  retryLabel?: ReactNode
+  onRetry?: () => void;
+  retryLabel?: ReactNode;
   /** Ação extra ao lado do botão (ex.: link de suporte). */
-  action?: ReactNode
+  action?: ReactNode;
 }
 
 /** Falha de carregamento. Anunciado a leitores de tela (role="alert"). */
@@ -61,5 +61,5 @@ export function ErrorState({
         {...props}
       />
     </div>
-  )
+  );
 }

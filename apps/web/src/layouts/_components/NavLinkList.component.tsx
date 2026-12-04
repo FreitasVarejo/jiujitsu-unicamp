@@ -17,7 +17,7 @@ export const NavLinkList = ({
 
   if (isMobile) {
     return (
-      <div className="space-y-1 px-2 pb-3 pt-2 sm:px-3">
+      <div className="space-y-1 px-2 pt-2 pb-3 sm:px-3">
         {navLinks.map((link) => (
           <Link
             key={link.path}

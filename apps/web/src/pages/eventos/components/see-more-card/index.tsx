@@ -42,7 +42,7 @@ export const SeeMoreCard = ({
         <div className="mb-3 rounded-full bg-primary/20 p-4 transition-transform group-hover:scale-110">
           <ChevronRight size={32} className="rotate-90 text-primary-text" />
         </div>
-        <span className="font-display text-xl uppercase tracking-widest text-white">
+        <span className="font-display text-xl tracking-widest text-white uppercase">
           Ver mais {year}
         </span>
         <span className="mt-1 font-sans text-sm text-primary-text/80">

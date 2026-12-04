@@ -1,8 +1,8 @@
-import { StatePanel } from "./state-panel"
-import type { StatePanelProps } from "./state-panel"
-import { Icons } from "@/lib/icons"
+import { StatePanel } from "./state-panel";
+import type { StatePanelProps } from "./state-panel";
+import { Icons } from "@/lib/icons";
 
-export type ForbiddenStateProps = Partial<StatePanelProps>
+export type ForbiddenStateProps = Partial<StatePanelProps>;
 
 /** Usuário autenticado sem acesso ao conteúdo (403). */
 export function ForbiddenState({
@@ -22,5 +22,5 @@ export function ForbiddenState({
       headingLevel={headingLevel}
       {...props}
     />
-  )
+  );
 }
