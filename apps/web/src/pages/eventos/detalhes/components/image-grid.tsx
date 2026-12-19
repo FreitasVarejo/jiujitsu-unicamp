@@ -17,7 +17,7 @@ export const ImageGrid = ({
       {images.map((img, index) => (
         <div
           key={index}
-          onClick={() => setSelectedImage(img.url)}
+          onClick={() => setSelectedImage(img.fullUrl ?? img.url)}
           className="group aspect-[4/3] cursor-pointer overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900"
         >
           <img

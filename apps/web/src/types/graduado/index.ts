@@ -4,4 +4,5 @@
 
 export * from "./media";
 export * from "./cover";
+export * from "./event";
 export * from "./team";

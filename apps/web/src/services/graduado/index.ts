@@ -4,3 +4,4 @@
 
 export * from "./team.service";
 export * from "./cover.service";
+export * from "./events.service";

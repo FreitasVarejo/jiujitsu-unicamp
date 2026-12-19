@@ -3,5 +3,4 @@
  */
 
 export * from "./media.adapter";
-export * from "./event.adapter";
 export * from "./product.adapter";

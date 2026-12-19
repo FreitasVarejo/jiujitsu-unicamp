@@ -2,5 +2,4 @@
  * Barrel export para services Strapi.
  */
 
-export * from "./events.service";
 export * from "./products.service";

@@ -4,11 +4,11 @@
 
 import { useState, useMemo, useCallback } from 'react'
 import { useFetch } from '@/hooks/core'
-import { eventsService } from '@/services/strapi/events.service'
+import { eventsService } from '@/services/graduado/events.service'
 import {
   eventAdapter,
   eventSummaryAdapter,
-} from '@/adapters/strapi/event.adapter'
+} from '@/adapters/graduado/event.adapter'
 import { Event, EventSummary } from '@/types/event'
 import { Image } from '@/types/base'
 
