@@ -20,6 +20,29 @@ const DEFAULT_OPTIONS: Required<HttpClientOptions> = {
 };
 
 /**
+ * Resposta HTTP fora de 2xx. Erro 4xx (exceto 408 e 429) não melhora tentando
+ * de novo, então o `HttpClient` não faz retry nele.
+ */
+export class HttpError extends Error {
+  constructor(
+    readonly status: number,
+    message: string
+  ) {
+    super(message);
+    this.name = "HttpError";
+  }
+}
+
+const isRetriable = (err: Error): boolean =>
+  !(
+    err instanceof HttpError &&
+    err.status >= 400 &&
+    err.status < 500 &&
+    err.status !== 408 &&
+    err.status !== 429
+  );
+
+/**
  * Aguarda um período de tempo (usado para retry delay).
  */
 const sleep = (ms: number): Promise<void> =>
@@ -59,7 +82,8 @@ export class HttpClient {
         clearTimeout(timeoutId);
 
         if (!response.ok) {
-          throw new Error(
+          throw new HttpError(
+            response.status,
             `Falha na requisição: ${response.status} ${response.statusText}`
           );
         }
@@ -78,6 +102,9 @@ export class HttpClient {
 
         // Registra o erro desta tentativa específica
         telemetry.trackError(lastError, { url, attempt });
+
+        // Erro que repetir não resolve (4xx): para na hora
+        if (!isRetriable(lastError)) break;
 
         // Se não for a última tentativa, aguarda e tenta novamente
         if (attempt < opts.retryCount) {

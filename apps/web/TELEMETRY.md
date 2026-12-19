@@ -147,7 +147,7 @@ Instrumentado diretamente em `src/services/core/http-client.ts`. Todo `fetch` qu
 | `httpStatus` | Código HTTP. `0` = sem resposta (timeout/network error)    |
 | `attempt`    | Índice da tentativa (0 = primeira). Ausente em falha total |
 
-Como o `StrapiClient` e o `calendarService` usam o `HttpClient`, todas as chamadas ao Strapi e ao Google Calendar já estão cobertas.
+Como o `SiteClient` usa o `HttpClient`, todas as chamadas à Api do graduado (`/api/site/`) já estão cobertas.
 
 ### Erros (`trackError`)
 
@@ -177,8 +177,7 @@ Use esses logs para validar que todos os eventos estão sendo disparados correta
 | Variável              | Descrição                       | Exemplo                      |
 | --------------------- | ------------------------------- | ---------------------------- |
 | `VITE_FARO_URL`       | Endpoint do Grafana Alloy/Agent | `http://alloy:12345/collect` |
-| `VITE_API_BASE_URL`   | Já existente — URL do Strapi    | `https://api.example.com`    |
-| `VITE_API_TOKEN`      | Já existente — token Strapi     | `abc123...`                  |
+| `VITE_SITE_API_BASE_URL` | Opcional — host da Api do graduado | `https://api.example.com` |
 | `VITE_GOOGLE_API_KEY` | Já existente — Google Calendar  | `AIza...`                    |
 
 Adicione `VITE_FARO_URL` ao `.env.example`, `.env.local` e ao secret `FARO_URL` no GitHub Actions (`deploy.yml`).

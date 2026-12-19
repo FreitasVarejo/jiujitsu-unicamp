@@ -1,4 +1,5 @@
 import { Calendar, MapPin, ChevronRight } from "lucide-react";
+import { formatEventDate } from "@/pages/eventos/format-event-date";
 import { EventSummaryInfo } from "@/services/mediaService";
 import { useIsDesktop } from "@/hooks/ui";
 
@@ -15,7 +16,7 @@ export const EventCardInfo = ({ event }: EventCardInfoProps) => {
         <div className="mb-2 flex items-center gap-4 text-sm font-semibold text-primary">
           <span className="flex items-center gap-1">
             <Calendar size={14} />
-            {new Date(event.date).toLocaleDateString("pt-BR")}
+            {formatEventDate(event.date)}
           </span>
           {event.location && (
             <span className="flex items-center gap-1">

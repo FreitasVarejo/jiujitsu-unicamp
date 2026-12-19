@@ -5,14 +5,9 @@
 import { useMemo } from "react";
 import { useFetch } from "@/hooks/core";
 import { useIsDesktop } from "@/hooks/ui/use-is-desktop.hook";
-import { mediaService } from "@/services/strapi/media.service";
-import { StrapiClient } from "@/services/core/strapi-client";
+import { coverService } from "@/services/graduado/cover.service";
+import { Cover, coverAdapter } from "@/adapters/graduado/cover.adapter";
 import { Image } from "@/types/base";
-
-interface HeroImages {
-  desktop: Image[];
-  mobile: Image[];
-}
 
 interface UseHeroImagesReturn {
   imagesToShow: Image[];
@@ -22,56 +17,27 @@ interface UseHeroImagesReturn {
   carouselKey: "desktop" | "mobile";
 }
 
+const EMPTY_COVER: Cover = { logo: null, desktop: [], mobile: [] };
+
 /**
- * Hook para buscar e gerenciar imagens do Hero carousel.
+ * Hook para buscar e gerenciar imagens do Hero carousel e o logo.
  */
 export const useHeroImages = (): UseHeroImagesReturn => {
   const isMediumOrLarger = useIsDesktop();
 
   const {
-    data: rawImages,
-    loading: loadingImages,
-    error: errorImages,
-  } = useFetch(() => mediaService.getHeroImages(), [], {
+    data: rawCover,
+    loading,
+    error,
+  } = useFetch(() => coverService.get(), [], {
     cache: true,
-    cacheKey: "hero-images",
+    cacheKey: "site-cover",
   });
 
-  const {
-    data: rawLogo,
-    loading: loadingLogo,
-    error: errorLogo,
-  } = useFetch(() => mediaService.getLogo(), [], {
-    cache: true,
-    cacheKey: "site-logo",
-  });
-
-  const images: HeroImages = useMemo(() => {
-    if (!rawImages) return { desktop: [], mobile: [] };
-
-    return {
-      desktop: (rawImages.imagesDesktop || []).map((img) => ({
-        url: StrapiClient.resolveMediaUrl(img.url),
-        alternativeText: img.alternativeText || "",
-        focalPoint: img.focalPoint ?? null,
-      })),
-      mobile: (rawImages.imagesMobile || []).map((img) => ({
-        url: StrapiClient.resolveMediaUrl(img.url),
-        alternativeText: img.alternativeText || "",
-        focalPoint: img.focalPoint ?? null,
-      })),
-    };
-  }, [rawImages]);
-
-  const logo: Image | null = useMemo(() => {
-    if (!rawLogo) return null;
-
-    return {
-      url: StrapiClient.resolveMediaUrl(rawLogo.url),
-      alternativeText: rawLogo.alternativeText || "Logo Jiu-Jitsu Unicamp",
-      focalPoint: rawLogo.focalPoint ?? null,
-    };
-  }, [rawLogo]);
+  const cover: Cover = useMemo(
+    () => (rawCover ? coverAdapter(rawCover) : EMPTY_COVER),
+    [rawCover]
+  );
 
   const carouselKey: "desktop" | "mobile" = useMemo(
     () => (isMediumOrLarger ? "desktop" : "mobile"),
@@ -79,17 +45,14 @@ export const useHeroImages = (): UseHeroImagesReturn => {
   );
 
   const imagesToShow = useMemo(
-    () => (isMediumOrLarger ? images.desktop : images.mobile),
-    [isMediumOrLarger, images]
+    () => (isMediumOrLarger ? cover.desktop : cover.mobile),
+    [isMediumOrLarger, cover]
   );
-
-  const isLoading = !loadingImages && !loadingLogo;
-  const error = errorImages || errorLogo;
 
   return {
     imagesToShow,
-    logo,
-    isLoading,
+    logo: cover.logo,
+    isLoading: !loading,
     error,
     carouselKey,
   };

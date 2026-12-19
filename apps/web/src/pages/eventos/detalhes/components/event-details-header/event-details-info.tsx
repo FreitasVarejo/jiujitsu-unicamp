@@ -1,4 +1,5 @@
 import { Event } from "@/types/event";
+import { formatEventDate } from "@/pages/eventos/format-event-date";
 import { Calendar, MapPin } from "lucide-react";
 
 type EventDetailsInfoCardProps = {
@@ -14,7 +15,7 @@ export const EventDetailsInfoCard = ({
         <div className="mb-4 flex items-center gap-4 text-sm font-medium text-primary">
           <span className="flex items-center gap-1">
             <Calendar size={16} />
-            {new Date(details.date).toLocaleDateString("pt-BR")}
+            {formatEventDate(details.date)}
           </span>
           <span className="flex items-center gap-1">
             <MapPin size={16} />
