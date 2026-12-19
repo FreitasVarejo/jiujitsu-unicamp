@@ -4,3 +4,4 @@
 
 export * from "./media.adapter";
 export * from "./instructor.adapter";
+export * from "./cover.adapter";

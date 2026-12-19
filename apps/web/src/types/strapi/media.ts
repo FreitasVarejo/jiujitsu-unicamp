@@ -14,9 +14,3 @@ export interface StrapiMediaFile {
     large?: { url: string };
   };
 }
-
-export interface StrapiImage {
-  url: string;
-  alternativeText?: string;
-  focalPoint?: { x: number; y: number } | null;
-}

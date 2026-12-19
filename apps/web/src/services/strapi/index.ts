@@ -4,4 +4,3 @@
 
 export * from "./events.service";
 export * from "./products.service";
-export * from "./media.service";
