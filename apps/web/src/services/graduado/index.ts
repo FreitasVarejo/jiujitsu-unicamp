@@ -1,0 +1,5 @@
+/**
+ * Barrel export para services da Api do graduado.
+ */
+
+export * from "./team.service";

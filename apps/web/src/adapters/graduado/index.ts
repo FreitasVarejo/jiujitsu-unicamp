@@ -1,0 +1,6 @@
+/**
+ * Barrel export para adapters da Api do graduado.
+ */
+
+export * from "./media.adapter";
+export * from "./instructor.adapter";

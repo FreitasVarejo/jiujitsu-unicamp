@@ -3,4 +3,5 @@
  */
 
 export * from "./strapi";
+export * from "./graduado";
 export * from "./training.adapter";

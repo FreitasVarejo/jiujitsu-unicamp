@@ -4,8 +4,8 @@
 
 import { useMemo } from "react";
 import { useFetch } from "@/hooks/core";
-import { instructorsService } from "@/services/strapi/instructors.service";
-import { instructorAdapter } from "@/adapters/strapi/instructor.adapter";
+import { teamService } from "@/services/graduado/team.service";
+import { instructorAdapter } from "@/adapters/graduado/instructor.adapter";
 import { Instructor } from "@/types/home";
 import { BELT_INFO } from "@/constants/home";
 
@@ -23,7 +23,7 @@ export const useInstructors = (): UseInstructorsReturn => {
     data: rawInstructors,
     loading,
     error,
-  } = useFetch(() => instructorsService.getAll(), [], {
+  } = useFetch(() => teamService.getAll(), [], {
     cache: true,
     cacheKey: "instructors-list",
   });
