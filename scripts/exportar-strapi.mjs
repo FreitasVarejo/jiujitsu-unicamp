@@ -21,6 +21,9 @@ arquivos de /uploads e grava, em <pasta>:
   site.json    o formato da seção "Carga" do contrato do módulo Site
   arquivos/    as imagens, referidas pelo site.json como "arquivos/<nome>"
 
+O ponto focal (em %, como o Strapi guarda) de toda imagem que tem um vai no
+"focalPoints" de primeiro nível do site.json, por caminho "arquivos/<nome>".
+
 Variáveis de ambiente (obrigatórias):
 
   STRAPI_URL    endereço do Strapi, sem o /api (ex.: https://files.jiujitsuunicamp.com.br)
@@ -147,6 +150,7 @@ class Arquivos {
     this.porUrl = new Map(); // url absoluta -> { relativo, absoluto }
     this.nomes = new Set();
     this.pontosFocais = new Map(); // relativo -> { x, y }
+    this.conflitos = new Set(); // arquivos já avisados de ponto focal divergente
   }
 
   /** Devolve "arquivos/<nome>" para um arquivo de mídia do Strapi, ou null sem imagem. */
@@ -162,8 +166,19 @@ class Arquivos {
     }
 
     const ponto = pontoFocal(midia.focalPoint);
-    if (ponto && !this.pontosFocais.has(item.relativo)) {
-      this.pontosFocais.set(item.relativo, ponto);
+    if (ponto) {
+      const primeiro = this.pontosFocais.get(item.relativo);
+      if (!primeiro) {
+        this.pontosFocais.set(item.relativo, ponto);
+      } else if (
+        (primeiro.x !== ponto.x || primeiro.y !== ponto.y) &&
+        !this.conflitos.has(item.relativo)
+      ) {
+        this.conflitos.add(item.relativo);
+        avisar(
+          `${item.relativo} aparece com pontos focais diferentes no Strapi: vale o primeiro (${primeiro.x}, ${primeiro.y}) e o outro (${ponto.x}, ${ponto.y}) é ignorado`
+        );
+      }
     }
     return item.relativo;
   }
@@ -303,12 +318,7 @@ export async function exportar({ strapiUrl, token, pasta }) {
     logo: arquivos.registrar(config?.logo),
     desktop: sobMidias(hero?.imagesDesktop, arquivos),
     mobile: sobMidias(hero?.imagesMobile, arquivos),
-    focalPoints: {},
   };
-  for (const relativo of [capa.logo, ...capa.desktop, ...capa.mobile]) {
-    const ponto = relativo && arquivos.pontosFocais.get(relativo);
-    if (ponto) capa.focalPoints[relativo] = ponto;
-  }
 
   const listaDeEventos = eventos.map((e) => {
     if (!e.date) avisar(`evento "${e.slug}" sem data: exportado com date null`);
@@ -341,16 +351,6 @@ export async function exportar({ strapiUrl, token, pasta }) {
     gallery: sobMidias(p.gallery, arquivos),
   }));
 
-  // O formato da Carga só leva ponto focal da capa; o do resto fica no Strapi.
-  const forasDaCapa = [...arquivos.pontosFocais.keys()].filter(
-    (relativo) => !(relativo in capa.focalPoints)
-  );
-  if (forasDaCapa.length > 0) {
-    avisar(
-      `${forasDaCapa.length} imagem(ns) fora da capa têm ponto focal no Strapi, e a Carga não leva: ${forasDaCapa.join(", ")}`
-    );
-  }
-
   await mkdir(path.join(pasta, "arquivos"), { recursive: true });
   console.log(`Baixando ${arquivos.porUrl.size} arquivo(s)...`);
   await arquivos.baixarTudo(pasta);
@@ -358,6 +358,7 @@ export async function exportar({ strapiUrl, token, pasta }) {
   const site = {
     team: equipe,
     cover: capa,
+    focalPoints: Object.fromEntries(arquivos.pontosFocais),
     events: listaDeEventos,
     categories: listaDeCategorias,
     products: listaDeProdutos,

@@ -42,7 +42,9 @@ const HERO_2 = arquivo("hero_h2.webp");
 const MOBILE_1 = arquivo("mobile_m1.webp");
 const CAPA_EVENTO = arquivo("evento_e1.webp", { focalPoint: { x: 10, y: 90 } });
 const GALERIA_1 = arquivo("galeria_g1.webp");
-const GALERIA_2 = arquivo("galeria_g2.webp");
+const GALERIA_2 = arquivo("galeria_g2.webp", { focalPoint: { x: 15, y: 85 } });
+// o mesmo arquivo da galeria_g2, citado num produto com outro ponto focal
+const GALERIA_2_NO_PRODUTO = { ...GALERIA_2, focalPoint: { x: 99, y: 1 } };
 const PRODUTO_1 = arquivo("produto_p1.webp");
 
 const publicado = { publishedAt: "2026-01-01T00:00:00.000Z" };
@@ -110,7 +112,7 @@ const PRODUTOS = [
     formsLink: "https://forms.example/a",
     categoria: CATEGORIAS[0],
     cover: PRODUTO_1,
-    gallery: [PRODUTO_1, GALERIA_1],
+    gallery: [PRODUTO_1, GALERIA_2_NO_PRODUTO],
     ...publicado,
   },
   // decimal como texto, tamanhos em texto, sem formsLink
@@ -333,15 +335,21 @@ describe("exportar-strapi", () => {
       ]);
     });
 
-    test("capa: logo, imagens na ordem e focalPoints por caminho", () => {
+    test("capa: logo e imagens na ordem, sem ponto focal dentro dela", () => {
       assert.deepEqual(site.cover, {
         logo: "arquivos/logo_l1.webp",
         desktop: ["arquivos/hero_1_h1.webp", "arquivos/hero_h2.webp"],
         mobile: ["arquivos/mobile_m1.webp"],
-        focalPoints: {
-          "arquivos/logo_l1.webp": { x: 50, y: 50 },
-          "arquivos/hero_1_h1.webp": { x: 70, y: 30 },
-        },
+      });
+    });
+
+    test("focalPoints de primeiro nível: toda imagem com ponto, e só elas", () => {
+      assert.deepEqual(site.focalPoints, {
+        "arquivos/ana_a1.webp": { x: 30, y: 20 }, // foto de instrutor
+        "arquivos/logo_l1.webp": { x: 50, y: 50 }, // logo
+        "arquivos/hero_1_h1.webp": { x: 70, y: 30 }, // capa
+        "arquivos/evento_e1.webp": { x: 10, y: 90 }, // capa de evento
+        "arquivos/galeria_g2.webp": { x: 15, y: 85 }, // galeria: vale o primeiro uso
       });
     });
 
@@ -375,7 +383,7 @@ describe("exportar-strapi", () => {
           formsLink: "https://forms.example/a",
           categorySlug: "camisetas",
           cover: "arquivos/produto_p1.webp",
-          gallery: ["arquivos/produto_p1.webp", "arquivos/galeria_g1.webp"],
+          gallery: ["arquivos/produto_p1.webp", "arquivos/galeria_g2.webp"],
         },
         {
           slug: "camiseta-b",
@@ -432,10 +440,12 @@ describe("exportar-strapi", () => {
       }
     });
 
-    test("avisa do ponto focal que a Carga não leva (capa de evento e foto da equipe)", () => {
-      assert.match(saida.stderr, /2 imagem\(ns\) fora da capa têm ponto focal/);
-      assert.match(saida.stderr, /ana_a1\.webp/);
-      assert.match(saida.stderr, /evento_e1\.webp/);
+    test("não avisa de ponto focal fora da capa e avisa do arquivo com dois pontos", () => {
+      assert.doesNotMatch(saida.stderr, /fora da capa/);
+      assert.match(
+        saida.stderr,
+        /arquivos\/galeria_g2\.webp aparece com pontos focais diferentes.*vale o primeiro \(15, 85\) e o outro \(99, 1\)/
+      );
     });
   });
 
