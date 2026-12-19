@@ -1,13 +1,5 @@
-import { Belt, Weekday, TrainingType } from "@/constants/home";
+import { Belt } from "@/constants/home";
 import { BaseEntity, Image } from "./base";
-
-export interface TrainingSchedule {
-  weekday: Weekday;
-  category: TrainingType;
-  startTime: string;
-  endTime: string;
-  instructor: string;
-}
 
 export interface Instructor extends BaseEntity {
   year: string;

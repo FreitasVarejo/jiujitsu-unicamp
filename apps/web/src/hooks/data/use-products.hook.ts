@@ -4,8 +4,8 @@
 
 import { useMemo } from "react";
 import { useFetch } from "@/hooks/core";
-import { productsService } from "@/services/strapi/products.service";
-import { productAdapter } from "@/adapters/strapi/product.adapter";
+import { productsService } from "@/services/graduado/products.service";
+import { productAdapter } from "@/adapters/graduado/product.adapter";
 import { Product } from "@/types/product";
 
 interface ProductCategory {
@@ -21,43 +21,31 @@ interface UseProductsReturn {
 }
 
 /**
- * Hook para buscar produtos e categorias.
+ * Hook para buscar produtos e categorias (uma chamada só).
  */
 export const useProducts = (): UseProductsReturn => {
-  const {
-    data: rawProducts,
-    loading: loadingProducts,
-    error: errorProducts,
-  } = useFetch(() => productsService.getAll(), [], {
-    cache: true,
-    cacheKey: "products-list",
-  });
-
-  const {
-    data: rawCategories,
-    loading: loadingCategories,
-    error: errorCategories,
-  } = useFetch(() => productsService.getCategories(), [], {
-    cache: true,
-    cacheKey: "products-categories",
-  });
+  const { data, loading, error } = useFetch(
+    () => productsService.getAll(),
+    [],
+    {
+      cache: true,
+      cacheKey: "products-list",
+    }
+  );
 
   const products = useMemo(
-    () => (rawProducts || []).map(productAdapter),
-    [rawProducts]
+    () => (data?.products ?? []).map(productAdapter),
+    [data]
   );
 
   const categories = useMemo(
     () =>
-      (rawCategories || []).map((cat) => ({
+      (data?.categories ?? []).map((cat) => ({
         slug: cat.slug,
         name: cat.name,
       })),
-    [rawCategories]
+    [data]
   );
-
-  const loading = loadingProducts || loadingCategories;
-  const error = errorProducts || errorCategories;
 
   return {
     products,

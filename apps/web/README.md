@@ -1,6 +1,6 @@
 # Jiu-Jitsu Unicamp
 
-Site da equipe de Jiu-Jitsu da Unicamp. Frontend SPA em React 19 + Vite 7 + Tailwind CSS v3, consumindo a API REST do CMS headless Strapi (`bjju-backend`).
+Site da equipe de Jiu-Jitsu da Unicamp. Frontend SPA em React 19 + Vite 7 + Tailwind CSS v3, lendo equipe, capa, eventos e loja das rotas públicas `/api/site/` da Api do graduado (módulo Site do bjju-vision).
 
 ---
 
@@ -45,7 +45,7 @@ npm run dev
 
 O site estará disponível em `http://localhost:5173`.
 
-> Para que os dados apareçam, o backend (`bjju-backend`) precisa estar rodando em `http://localhost:1337` — ou configure `VITE_API_BASE_URL` no `.env.local` apontando para outro ambiente.
+> Para que os dados apareçam, a Api do graduado precisa estar de pé. O site chama `/api/site/...` na mesma origem; em dev, o Vite faz proxy para o alvo de `SITE_API_PROXY_TARGET` (ex.: `SITE_API_PROXY_TARGET=http://127.0.0.1:5000 npm run dev`). Sem ela, não há proxy.
 
 ---
 
@@ -69,12 +69,14 @@ docker compose down
 
 Copie `.env.example` para `.env.local` e preencha os valores. **Nunca commite o `.env.local`** (já está no `.gitignore`).
 
-| Variável            | Descrição                        | Valor para dev                        |
-| ------------------- | -------------------------------- | ------------------------------------- |
-| `VITE_API_BASE_URL` | URL base do backend Strapi       | `http://localhost:1337`               |
-| `VITE_API_TOKEN`    | Token de API read-only do Strapi | _(gere em Strapi Admin → API Tokens)_ |
+| Variável                 | Descrição                                                                                        |
+| ------------------------ | ------------------------------------------------------------------------------------------------ |
+| `VITE_SITE_API_BASE_URL` | Opcional. Host da Api do graduado; ausente, as rotas `/api/site/` saem na mesma origem           |
+| `SITE_API_PROXY_TARGET`  | Só do servidor de dev (não vai para o bundle). Alvo do proxy de `/api/site/`; sem ela, sem proxy |
+| `VITE_GOOGLE_API_KEY`    | Chave da Google Calendar API (agenda)                                                            |
+| `VITE_FARO_URL`          | Coletor do Grafana Faro                                                                          |
 
-`VITE_API_TOKEN` é opcional: se ausente, as requisições são enviadas sem `Authorization` (funciona quando os endpoints Strapi estão configurados como públicos).
+As rotas do site são públicas: não há token.
 
 ---
 
@@ -106,7 +108,7 @@ O workflow em `.github/workflows/deploy.yml` dispara a cada push na branch `main
 
 O runner já roda no servidor — não precisa de SSH nem de credenciais externas. As variáveis `VITE_*` são embutidas no bundle em build-time pelo Vite, então não há segredos para injetar em CI.
 
-> Se precisar alterar `VITE_API_BASE_URL` ou `VITE_API_TOKEN` para produção, edite diretamente o `docker-compose.yml` adicionando uma seção `build.args` e os `ARG`s correspondentes no `Dockerfile`.
+> Se precisar alterar `VITE_SITE_API_BASE_URL` para produção, edite diretamente o `docker-compose.yml` adicionando uma seção `build.args` e os `ARG`s correspondentes no `Dockerfile`.
 
 ---
 
@@ -114,9 +116,9 @@ O runner já roda no servidor — não precisa de SSH nem de credenciais externa
 
 ```
 src/
-├── adapters/        # Strapi REST response → modelo de domínio tipado
+├── adapters/        # resposta da Api do graduado → modelo de domínio tipado
 ├── components/      # Componentes React compartilhados globalmente
-├── constants/       # Enums + mapas: Belt, Weekday, TrainingType
+├── constants/       # Enums + mapas: Belt
 ├── layouts/         # Layout.tsx: navbar + footer que envolve todas as páginas
 ├── pages/           # Páginas por rota — cada feature é auto-contida:
 │   ├── home/        #   _components/ → sub-componentes locais
